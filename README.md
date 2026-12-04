@@ -46,8 +46,8 @@ Wingspan isn't on Google Play. Signed APKs are published on the
 
 - **Location** is used only to place the firing position on the map. It is never sent
   anywhere.
-- **Internet** is used only to download map tiles from the USGS and Esri tile servers listed
-  under [Basemap Attributions](#basemap-attributions). Offline map areas work with no
+- **Internet** is used only to download map tiles from the USGS tile servers listed under
+  [Basemap Attributions](#basemap-attributions). Offline map areas work with no
   connection.
 - Zones, snapshots, settings and reports are stored only on the phone. Nothing leaves it
   unless you export or share it yourself. The app has no accounts, analytics or ads.
@@ -135,9 +135,7 @@ they sit alongside a release install without touching its data.
 ## Basemap Attributions
 
 - Topographic and imagery basemap tiles courtesy of the **USGS National Map**
-  (basemap.nationalmap.gov).
-- Additional satellite imagery from **Esri World Imagery** (server.arcgisonline.com):
-  Esri, Maxar, Earthstar Geographics, and the GIS User Community.
+  (basemap.nationalmap.gov). USGS basemaps are in the public domain.
 
 ## Data Sources and Validation
 

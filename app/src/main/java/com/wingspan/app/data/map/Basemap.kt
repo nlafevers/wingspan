@@ -8,7 +8,6 @@ enum class Basemap(
 ) {
     USGS_TOPO("USGS_TOPO", "Topo", "usgs_topo.json", 16),
     USGS_IMAGERY("USGS_IMAGERY", "USGS Imagery", "usgs_imagery.json", 16),
-    ESRI_IMAGERY("ESRI_IMAGERY", "Esri Imagery", "esri_imagery.json", 19),
     ;
 
     val assetPath: String
