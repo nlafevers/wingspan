@@ -1,13 +1,16 @@
 package com.wingspan.app.ui.report
 
 import com.wingspan.app.domain.ballistics.UnitSystem
-import com.wingspan.app.domain.ballistics.Units
 import com.wingspan.app.ui.Formatters
 
 /**
  * Pure Kotlin text for the "Model and assumptions" appendix page. Every paragraph here restates a
  * decision already recorded in the roadmap; this object holds no drawing logic so it can run in
  * plain JVM unit tests (see `ui/editor/EditorGeometry.kt` for the same arrangement).
+ *
+ * The appendix describes methodology only. It must not print values the user can change in
+ * Settings (energy threshold, wind speed, wind buffer, ...): those belong in the firing-record
+ * tables. The one per-report part is [positionLine], which says how each position was located.
  */
 object AppendixText {
 
@@ -36,50 +39,23 @@ object AppendixText {
             "safety margins and follow all range rules. This report does not replace a range safety " +
             "officer."
 
-    fun effectiveRange(limiter: String, energyThresholdFtLbf: Double, units: UnitSystem): String {
-        val thresholdText = Formatters.energy(Units.ftLbfToJoules(energyThresholdFtLbf), units)
-        val limiterWord = if (limiter == "energy") "energy" else "pattern"
-        return "Effective range is the lesser of the energy-limited distance, at which a single " +
-            "pellet's kinetic energy falls below $thresholdText, and the choke's pattern-limited " +
-            "distance. For this report, $limiterWord was the binding limit. Effective range is " +
-            "deliberately not adjusted for wind because it measures lethality rather than safety."
-    }
+    const val EFFECTIVE_RANGE: String =
+        "Effective range is the lesser of two distances: the energy-limited distance, at which a " +
+            "single pellet's kinetic energy falls below a minimum-energy threshold, and the " +
+            "pattern-limited distance, a conventional rule-of-thumb figure for the selected choke. " +
+            "The threshold, like the shot size, pellet material, muzzle velocity and choke, is chosen " +
+            "by the user in Settings rather than fixed by the model; the values used are recorded per " +
+            "load configuration in the firing record. Effective range is deliberately not adjusted " +
+            "for wind because it measures lethality rather than safety."
 
-    /**
-     * One line describing a single configuration's effective-range limiter, for reports with more
-     * than one load configuration. [energyThresholdFtLbf] is null when the configuration's
-     * position was recorded before settings were frozen per position.
-     */
-    fun effectiveRangeLimiterLine(
-        letter: String,
-        limiter: String,
-        energyThresholdFtLbf: Double?,
-        units: UnitSystem,
-    ): String {
-        val limiterText = if (limiter == "energy") {
-            val thresholdText = if (energyThresholdFtLbf != null) {
-                Formatters.energy(Units.ftLbfToJoules(energyThresholdFtLbf), units)
-            } else {
-                "not recorded"
-            }
-            "limited by pellet energy (threshold $thresholdText)"
-        } else {
-            "limited by choke pattern"
-        }
-        return "Configuration $letter: $limiterText."
-    }
-
-    fun windApplies(windSpeedMph: Double): Boolean = windSpeedMph > 0.0
-
-    fun wind(windSpeedMph: Double, windBufferM: Double, units: UnitSystem): String {
-        val speedText = Formatters.windSpeed(windSpeedMph, units)
-        val bufferText = Formatters.distance(windBufferM, units)
-        return "At a wind speed of $speedText, the resulting buffer is $bufferText. The buffer is " +
-            "the greater of the downwind extension of maximum range and the crosswind drift at the " +
-            "optimal launch angle. It is added both to the fan radius and to the blocking distance " +
-            "of every no-fire zone. Wind direction is deliberately not modelled, so the buffer " +
-            "applies in all directions."
-    }
+    const val WIND_BUFFER: String =
+        "When the user enters a wind speed in Settings, a wind buffer is computed as the greater of " +
+            "the downwind extension of maximum range and the crosswind drift at the optimal launch " +
+            "angle. It is added both to the fan radius and to the blocking distance of every no-fire " +
+            "zone, so it only ever makes fans more conservative. Wind direction is deliberately not " +
+            "modelled, so the buffer applies in all directions. With no wind entered, no buffer is " +
+            "applied. The wind speed and buffer used are recorded per load configuration in the " +
+            "firing record."
 
     fun positionLine(
         label: String,

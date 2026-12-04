@@ -60,8 +60,9 @@ shots, and a model-and-assumptions appendix.
   PDF with a map page (every firing position, fan, and numbered shot with readable labels, a
   north arrow, a scale bar, and a load summary), a firing-record page tabulating the load
   configurations, positions, and shots (changed values shown in bold), and a "Model and
-  assumptions" appendix last, which describes each load configuration and records whether
-  each firing position came from a live GPS fix or a manual placement.
+  assumptions" appendix last, which describes the methodology (without repeating any value
+  set in Settings) and records whether each firing position came from a live GPS fix or a
+  manual placement.
 
 ## Building
 
@@ -109,7 +110,8 @@ The following checks should be performed on a physical device before final sign-
    page (every position, fan, and numbered shot with readable labels), a firing-record
    page with the configurations, positions, and shots tables (changed values in bold), and
    the appendix last, which correctly states GPS versus manual for each position and
-   describes each load configuration.
+   describes methodology only, printing no value that was set in Settings. Closing a
+   snapshot shown on the map keeps it closed after visiting Settings or Offline maps.
 
 ## Basemap Attributions
 

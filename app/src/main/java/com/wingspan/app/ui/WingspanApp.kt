@@ -72,6 +72,11 @@ fun WingspanApp() {
                 .collectAsStateWithLifecycle()
             MapScreen(
                 snapshotId = snapshotId,
+                // Consume the request once it has been acted on. Otherwise the id stays in the
+                // handle, and every time MapScreen re-enters composition (e.g. returning from
+                // Settings or Offline maps) the snapshot would be reopened even after the user
+                // closed it.
+                onSnapshotShown = { backStackEntry.savedStateHandle["snapshotId"] = -1L },
                 onOpenSettings = { navController.navigate("settings") },
                 onOpenOffline = { navController.navigate("offline") },
                 onOpenSnapshots = { navController.navigate("snapshots") },
