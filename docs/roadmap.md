@@ -33,7 +33,7 @@ Additions agreed during planning: a manual position override for planning/testin
 
 ## How To Use This Roadmap
 
-Implement with: `Use roadmap-implementer on @roadmap.md — implement the next incomplete step only.`
+Implement with: `Use roadmap-implementer on @docs/roadmap.md — implement the next incomplete step only.`
 
 Toolchain conventions used by every step (WS-0.1 installs them):
 
