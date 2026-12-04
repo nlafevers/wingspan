@@ -1,9 +1,7 @@
 package com.wingspan.app.ui.report
 
 import com.wingspan.app.domain.ballistics.UnitSystem
-import com.wingspan.app.domain.ballistics.Units
 import com.wingspan.app.ui.Formatters
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -11,50 +9,19 @@ import org.junit.Test
 class AppendixTextTest {
 
     @Test
-    fun `effectiveRange names the binding limiter and mentions the threshold and wind`() {
-        val energyText = AppendixText.effectiveRange("energy", 1.5, UnitSystem.IMPERIAL)
-        val patternText = AppendixText.effectiveRange("pattern", 1.5, UnitSystem.IMPERIAL)
-
-        val thresholdText = Formatters.energy(Units.ftLbfToJoules(1.5), UnitSystem.IMPERIAL)
-
-        assertTrue(energyText.contains("energy"))
-        assertTrue(energyText.contains(thresholdText))
-        assertTrue(patternText.contains("pattern"))
-        assertTrue(energyText.contains("wind"))
-        assertTrue(patternText.contains("wind"))
+    fun `methodology sections print no user-set values`() {
+        // The appendix describes methodology; values chosen in Settings belong in the firing
+        // record. No digit should appear in the effective-range or wind-buffer paragraphs.
+        val digit = Regex("[0-9]")
+        assertFalse(digit.containsMatchIn(AppendixText.EFFECTIVE_RANGE))
+        assertFalse(digit.containsMatchIn(AppendixText.WIND_BUFFER))
     }
 
     @Test
-    fun `effectiveRangeLimiterLine names the configuration, limiter and threshold`() {
-        val energyText = AppendixText.effectiveRangeLimiterLine("B", "energy", 2.0, UnitSystem.IMPERIAL)
-        val patternText = AppendixText.effectiveRangeLimiterLine("A", "pattern", 2.0, UnitSystem.IMPERIAL)
-
-        assertTrue(energyText.contains("Configuration B"))
-        assertTrue(energyText.contains("pellet energy"))
-        assertTrue(energyText.contains(Formatters.energy(Units.ftLbfToJoules(2.0), UnitSystem.IMPERIAL)))
-        assertTrue(patternText.contains("Configuration A"))
-        assertTrue(patternText.contains("choke pattern"))
-    }
-
-    @Test
-    fun `effectiveRangeLimiterLine says threshold not recorded when settings is null`() {
-        val text = AppendixText.effectiveRangeLimiterLine("C", "energy", null, UnitSystem.IMPERIAL)
-
-        assertTrue(text.contains("threshold not recorded"))
-    }
-
-    @Test
-    fun `windApplies is false at zero speed and true otherwise`() {
-        assertFalse(AppendixText.windApplies(0.0))
-        assertTrue(AppendixText.windApplies(12.0))
-    }
-
-    @Test
-    fun `wind mentions the formatted speed and buffer`() {
-        val text = AppendixText.wind(12.0, 40.0, UnitSystem.IMPERIAL)
-
-        assertTrue(text.contains(Formatters.windSpeed(12.0, UnitSystem.IMPERIAL)))
-        assertTrue(text.contains(Formatters.distance(40.0, UnitSystem.IMPERIAL)))
+    fun `methodology sections say the inputs are set by the user`() {
+        assertTrue(AppendixText.EFFECTIVE_RANGE.contains("Settings"))
+        assertTrue(AppendixText.EFFECTIVE_RANGE.contains("wind"))
+        assertTrue(AppendixText.WIND_BUFFER.contains("Settings"))
     }
 
     @Test

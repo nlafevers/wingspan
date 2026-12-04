@@ -78,6 +78,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun MapScreen(
     snapshotId: Long,
+    onSnapshotShown: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenOffline: () -> Unit,
     onOpenSnapshots: () -> Unit,
@@ -185,6 +186,7 @@ fun MapScreen(
         if (snapshotId >= 0) {
             viewModel.viewSnapshot(snapshotId)
             reportViewModel.setReportMode(false)
+            onSnapshotShown()
         }
     }
     LaunchedEffect(viewingSnapshot) { controller.setSnapshotFans(viewingSnapshot) }
