@@ -1,6 +1,8 @@
 # Wingspan
 
-## Overview
+![Concept illustration of range fans clipped around no-fire zones on a topographic map](docs/images/concept-art.jpg)
+
+*Concept illustration. Real screenshots are below.*
 
 Wingspan is a native Android app for hunters and shooters that computes shotgun ballistic
 range fans around a firing position and displays them on a map, automatically clipped so
@@ -11,6 +13,44 @@ manual position override for planning away from the range, timestamped firing-po
 snapshots, and a report mode that records each shot with a single tap and exports a
 printable PDF range report with a map page, tabulated load configurations, positions and
 shots, and a model-and-assumptions appendix.
+
+> **Wingspan is a planning aid, not a safety device.** Its ranges are model estimates under
+> idealized conditions. Read the [safety disclaimer](#safety-disclaimer) before relying on it.
+
+## Screenshots
+
+| Topo map with a line zone | Imagery with marker zones | Report mode |
+| :---: | :---: | :---: |
+| ![Range fan on the USGS topo map, cut by a red no-fire line along a trail](docs/images/screenshot-topo-line-zone.png) | ![Range fan on USGS imagery, cut by circular no-fire zones around houses](docs/images/screenshot-imagery-marker-zones.png) | ![Report mode with two recorded shots and their magnetic bearings](docs/images/screenshot-report-mode.png) |
+
+A [sample exported range report](docs/sample-report.pdf) shows the PDF output.
+
+## Installing
+
+Wingspan isn't on Google Play. Signed APKs are published on the
+[Releases page](https://github.com/nlafevers/wingspan/releases).
+
+1. On your phone, open the latest release and download `wingspan-<version>.apk`.
+2. Open the downloaded file. Android will ask you to allow installs from your browser or
+   file manager; allow it, then tap **Install**.
+3. To update later, install the newer APK the same way. Your zones, snapshots and settings
+   are kept. [Obtainium](https://github.com/ImranR98/Obtainium) can watch this repository
+   and offer updates automatically.
+
+### Requirements
+
+- Android 8.0 (API 26) or newer.
+- Google Play Services, which provides the GPS location.
+
+### Permissions and privacy
+
+- **Location** is used only to place the firing position on the map. It is never sent
+  anywhere.
+- **Internet** is used only to download map tiles from the USGS and Esri tile servers listed
+  under [Basemap Attributions](#basemap-attributions). Offline map areas work with no
+  connection.
+- Zones, snapshots, settings and reports are stored only on the phone. Nothing leaves it
+  unless you export or share it yourself. The app has no accounts, analytics or ads.
 
 ## Features
 
@@ -64,7 +104,10 @@ shots, and a model-and-assumptions appendix.
   set in Settings) and records whether each firing position came from a live GPS fix or a
   manual placement.
 
-## Building
+## Building From Source
+
+Requires JDK 21 and the Android SDK (platform 36). The Gradle wrapper downloads everything
+else.
 
 ### Android Studio
 
@@ -72,53 +115,29 @@ Open the project root in Android Studio and build/run the `app` module normally.
 
 ### Command line
 
-Requires JDK 21.
-
 ```bash
-./gradlew assembleDebug
-adb install app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest      # JVM unit tests
+./gradlew assembleDebug          # debug APK
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Acceptance Checklist
+Debug builds install as **Wingspan** with the application ID `com.wingspan.app.debug`, so
+they sit alongside a release install without touching its data.
 
-The following checks should be performed on a physical device before final sign-off, using
-`app-debug.apk`:
+### Project documents
 
-1. Topo and imagery basemaps both render, and the selected basemap persists across app
-   restarts.
-2. The GPS position dot with its accuracy circle appears; switching to manual mode and
-   long-pressing the map moves the firing position.
-3. Zone editing works end-to-end: drawing a polygon and a marker, dragging handles,
-   inserting a vertex at a midpoint, deleting a point, renaming a zone, and deleting all
-   zones.
-4. Exporting zones to GeoJSON produces a file that opens correctly in geojson.io, and that
-   file re-imports into the app.
-5. Changing settings changes the computed ranges and fan sizes; fans are visibly cut by
-   no-fire zones with a margin; tapping a fan shows magnetic bearings that agree with a
-   separate compass app to within a few degrees.
-6. An offline map area can be downloaded and still renders correctly with the device in
-   airplane mode.
-7. Firing-position snapshots can be captured, listed, opened in detail, annotated with
-   notes, shared, shown back on the map, and exported together as a zip file.
-8. Entering a wind speed enlarges the fan radius and widens the gap every fan keeps from
-   each no-fire zone; clearing the wind speed restores the previous (unpadded) fans
-   exactly.
-9. In report mode the manual-position and recenter buttons stay usable; tapping records a
-   shot from the current position without an "Add position" step, and moving, changing the
-   load, or editing a zone creates a new position automatically. Shot rays end on the fan
-   arc, with or without wind, and shots survive a restart. The exported PDF has the map
-   page (every position, fan, and numbered shot with readable labels), a firing-record
-   page with the configurations, positions, and shots tables (changed values in bold), and
-   the appendix last, which correctly states GPS versus manual for each position and
-   describes methodology only, printing no value that was set in Settings. Closing a
-   snapshot shown on the map keeps it closed after visiting Settings or Offline maps.
+- [`docs/releasing.md`](docs/releasing.md): how signed releases are built and published.
+- [`docs/acceptance-checklist.md`](docs/acceptance-checklist.md): manual checks to run on a
+  device before a release.
+- [`docs/roadmap.md`](docs/roadmap.md): the implementation roadmap, with the design
+  decisions behind the app.
 
 ## Basemap Attributions
 
 - Topographic and imagery basemap tiles courtesy of the **USGS National Map**
   (basemap.nationalmap.gov).
-- Additional satellite imagery courtesy of **Esri World Imagery**
-  (server.arcgisonline.com).
+- Additional satellite imagery from **Esri World Imagery** (server.arcgisonline.com):
+  Esri, Maxar, Earthstar Geographics, and the GIS User Community.
 
 ## Data Sources and Validation
 
@@ -165,3 +184,8 @@ they are not a guarantee of where shot will or will not land. Users must apply t
 safety margins on top of the app's output and must follow all applicable range rules and
 local regulations. This app does not replace a range safety officer, and it should never be
 the sole basis for a safety decision.
+
+## License
+
+Wingspan is free software, licensed under the [GNU General Public License v3.0](LICENSE).
+It is a personal project, provided as is, without warranty of any kind.
