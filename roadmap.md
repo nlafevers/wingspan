@@ -1149,7 +1149,7 @@ Run only after all phases are done, with one exception: the two documentation st
   - **Verify:** `cd /home/nathan/wingspan && test -s README.md && grep -c '^## ' README.md`
   - **Done when:** README exists with at least five sections.
 
-- [ ] **FINAL-10.5** On-device acceptance (performed by the user, not the implementer) - run 2026-09-27: checks 1-4, 6 and 7 passed; 5, 8 and 9 failed and are fixed and re-checked in Phase 11 (WS-11.10), which also revises check 9 for the reworked report mode. **Implementers: skip this step and continue with Phase 11**; it is closed together with WS-11.10.
+- [x] **FINAL-10.5** On-device acceptance (performed by the user, not the implementer) - run 2026-09-27: checks 1-4, 6 and 7 passed; 5, 8 and 9 failed and are fixed and re-checked in Phase 11 (WS-11.10), which also revises check 9 for the reworked report mode. Closed 2026-12-04 when the user reported WS-11.10 passed. **Implementers: skip this step and continue with Phase 11**; it is closed together with WS-11.10.
   - **Repos:** none
   - **Read:** README.md
   - **Edit:** none
@@ -1167,7 +1167,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
 - **Check 8 (wind shows 0 in Settings).** `SettingsViewModel.settings` starts from `LoadSettings()` defaults before DataStore emits, and `SettingsScreen` seeds each text field once with `remember` (keyed only on `units`), so the fields keep the defaults. The stored value is correct, which is why the buffer still applies. **Every numeric field is affected**, not only wind: muzzle velocity, energy threshold and custom diameter/density all show defaults on reopening unless the unit system changes.
 - **Check 9 (report mode).** (a) `ReportViewModel.addPosition` stores `state.range.fanRangeM` (which already includes the wind buffer) as `ReportPosition.maxRangeM`, and `ReportPosition.fanRangeM` adds `windBufferM` again, so shot rays, PDF fans, PDF range labels and the PDF "Maximum range" are all one wind buffer too long. (b) `ReportControls` is drawn over the bottom-end FAB column, hiding the manual-position and recenter buttons; they are covered, not removed. (c) A `ReportPosition` does not record the load settings that applied to it, so the PDF prints the export-time settings and loses any mid-session change. (d) "Add position" is a redundant step, and the PDF's one-line-per-position text is hard to read.
 
-- [x] **WS-11.1** Draw an unobstructed field of fire as a full circle (Commit: 8859aeb)
+- [x] **WS-11.1** Draw an unobstructed field of fire as a full circle (Commit: c7e32ca)
   - **Repos:** wingspan
   - **Read:** app/src/main/java/com/wingspan/app/domain/geo/Sector.kt, app/src/main/java/com/wingspan/app/domain/geo/FanCalculator.kt, app/src/test/java/com/wingspan/app/domain/geo/FanCalculatorTest.kt
   - **Edit:** app/src/main/java/com/wingspan/app/domain/geo/Sector.kt, app/src/test/java/com/wingspan/app/domain/geo/FanCalculatorTest.kt
@@ -1178,7 +1178,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
   - **Verify:** `cd /home/nathan/wingspan && ./gradlew assembleDebug testDebugUnitTest`
   - **Done when:** the build succeeds and all tests pass, including the new ones. **(manual, on device)**: with no zones within range, a green full-circle fan and its dashed effective-range ring are drawn around the position.
 
-- [x] **WS-11.2** Show the stored values in the Settings form (Commit: fb80a8a)
+- [x] **WS-11.2** Show the stored values in the Settings form (Commit: 1d6bc39)
   - **Repos:** wingspan
   - **Read:** app/src/main/java/com/wingspan/app/ui/settings/SettingsScreen.kt, app/src/main/java/com/wingspan/app/ui/settings/SettingsViewModel.kt, app/src/main/java/com/wingspan/app/data/SettingsRepository.kt
   - **Edit:** app/src/main/java/com/wingspan/app/ui/settings/SettingsViewModel.kt, app/src/main/java/com/wingspan/app/ui/settings/SettingsScreen.kt
@@ -1190,7 +1190,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
   - **Verify:** `cd /home/nathan/wingspan && ./gradlew assembleDebug testDebugUnitTest`
   - **Done when:** the build succeeds. **(manual, on device)**: set wind to 12, velocity to 1400 and energy threshold to 2.0, leave Settings, force-stop the app, reopen Settings: all three fields show the stored values.
 
-- [x] **WS-11.3** Stop double-counting the wind buffer in report positions (Commit: 843f4a0)
+- [x] **WS-11.3** Stop double-counting the wind buffer in report positions (Commit: 8c1d783)
   - **Repos:** wingspan
   - **Read:** app/src/main/java/com/wingspan/app/domain/report/Report.kt, app/src/main/java/com/wingspan/app/data/ReportRepository.kt, app/src/main/java/com/wingspan/app/ui/report/ReportViewModel.kt, app/src/main/java/com/wingspan/app/domain/ballistics/RangeResult.kt
   - **Edit:** app/src/main/java/com/wingspan/app/ui/report/ReportViewModel.kt, app/src/main/java/com/wingspan/app/domain/report/Report.kt, app/src/main/java/com/wingspan/app/data/ReportRepository.kt, app/src/test/java/com/wingspan/app/domain/report/ReportTest.kt
@@ -1202,7 +1202,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
   - **Verify:** `cd /home/nathan/wingspan && ./gradlew assembleDebug testDebugUnitTest`
   - **Done when:** the build succeeds and `ReportTest` passes. **(manual, on device)**: with wind set, a recorded shot's purple ray ends exactly on the fan's outer arc.
 
-- [x] **WS-11.4** Record load settings per position and add one-tap shot recording to the report model (Commit: 6963bc4)
+- [x] **WS-11.4** Record load settings per position and add one-tap shot recording to the report model (Commit: 8531e90)
   - **Repos:** wingspan
   - **Read:** app/src/main/java/com/wingspan/app/domain/report/Report.kt, app/src/main/java/com/wingspan/app/domain/ballistics/LoadSettings.kt, app/src/main/java/com/wingspan/app/domain/geo/EnuProjection.kt, app/src/main/java/com/wingspan/app/domain/geo/Geometry2D.kt, app/src/test/java/com/wingspan/app/domain/report/ReportTest.kt
   - **Edit:** app/src/main/java/com/wingspan/app/domain/report/Report.kt, app/src/test/java/com/wingspan/app/domain/report/ReportTest.kt
@@ -1214,7 +1214,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
   - **Verify:** `cd /home/nathan/wingspan && ./gradlew assembleDebug testDebugUnitTest`
   - **Done when:** the build succeeds and all `ReportTest` cases pass.
 
-- [x] **WS-11.5** Rework the report-mode controls (Commit: f3544d4)
+- [x] **WS-11.5** Rework the report-mode controls (Commit: 8685c51)
   - **Repos:** wingspan
   - **Read:** app/src/main/java/com/wingspan/app/ui/report/ReportControls.kt, app/src/main/java/com/wingspan/app/ui/report/ReportViewModel.kt, app/src/main/java/com/wingspan/app/ui/map/MapScreen.kt, app/src/main/java/com/wingspan/app/ui/map/MapViewModel.kt, app/src/main/java/com/wingspan/app/domain/report/Report.kt, app/src/main/java/com/wingspan/app/AppContainer.kt
   - **Edit:** app/src/main/java/com/wingspan/app/ui/report/ReportControls.kt, app/src/main/java/com/wingspan/app/ui/report/ReportViewModel.kt, app/src/main/java/com/wingspan/app/ui/map/MapScreen.kt
@@ -1234,7 +1234,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
   - **Verify:** `cd /home/nathan/wingspan && ./gradlew assembleDebug testDebugUnitTest`
   - **Done when:** the build succeeds. **(manual, on device)**: in report mode the manual-position, recenter and snapshot buttons are visible and work above the panel. The first tap creates P1 and a ray. Further taps without moving add to P1. Long-press in manual mode and then tap creates P2. Changing the choke in Settings and tapping again creates P3. "Clear" and "Delete" ask first. Shots survive a force-stop.
 
-- [x] **WS-11.6** Build the report tables and their pagination as pure Kotlin (Commit: a66764a)
+- [x] **WS-11.6** Build the report tables and their pagination as pure Kotlin (Commit: 4fd4588)
   - **Repos:** wingspan
   - **Read:** app/src/main/java/com/wingspan/app/domain/report/Report.kt, app/src/main/java/com/wingspan/app/ui/Formatters.kt, app/src/main/java/com/wingspan/app/ui/report/AppendixText.kt, app/src/main/java/com/wingspan/app/domain/ballistics/LoadSettings.kt, app/src/main/java/com/wingspan/app/domain/ballistics/Units.kt
   - **Edit:** app/src/main/java/com/wingspan/app/ui/report/ReportTables.kt, app/src/test/java/com/wingspan/app/ui/report/ReportTablesTest.kt
@@ -1265,7 +1265,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
   - **Verify:** `cd /home/nathan/wingspan && ./gradlew assembleDebug testDebugUnitTest`
   - **Done when:** the build succeeds and `ReportTablesTest` passes.
 
-- [x] **WS-11.7** Rebuild the PDF as a map page, table pages and the appendix (Commit: 1c49eb1)
+- [x] **WS-11.7** Rebuild the PDF as a map page, table pages and the appendix (Commit: 2b4deb1)
   - **Repos:** wingspan
   - **Read:** app/src/main/java/com/wingspan/app/ui/report/PdfReportComposer.kt, app/src/main/java/com/wingspan/app/ui/report/PdfAppendixComposer.kt, app/src/main/java/com/wingspan/app/ui/report/ReportTables.kt, app/src/main/java/com/wingspan/app/ui/report/ReportViewModel.kt
   - **Edit:** app/src/main/java/com/wingspan/app/ui/report/PdfReportComposer.kt, app/src/main/java/com/wingspan/app/ui/report/PdfTablesComposer.kt, app/src/main/java/com/wingspan/app/ui/report/PdfAppendixComposer.kt
@@ -1297,7 +1297,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
   - **Verify:** `cd /home/nathan/wingspan && ./gradlew assembleDebug testDebugUnitTest`
   - **Done when:** the build succeeds and all tests pass. **(manual, on device)**: an exported PDF with two positions under different chokes has a map page labelled "P1 · A", "P2 · B" with numbered shot labels, a "Firing record" page with the three tables and the changed choke and range cells in bold, and the appendix last, with correct "Page k of N" on every page.
 
-- [x] **WS-11.8** Make the appendix describe every load configuration (Commit: cd656a3)
+- [x] **WS-11.8** Make the appendix describe every load configuration (Commit: 274e3d7)
   - **Repos:** wingspan
   - **Read:** app/src/main/java/com/wingspan/app/ui/report/AppendixText.kt, app/src/test/java/com/wingspan/app/ui/report/AppendixTextTest.kt, app/src/main/java/com/wingspan/app/ui/report/PdfAppendixComposer.kt, app/src/main/java/com/wingspan/app/ui/report/ReportTables.kt
   - **Edit:** app/src/main/java/com/wingspan/app/ui/report/AppendixText.kt, app/src/test/java/com/wingspan/app/ui/report/AppendixTextTest.kt, app/src/main/java/com/wingspan/app/ui/report/PdfAppendixComposer.kt
@@ -1310,7 +1310,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
   - **Verify:** `cd /home/nathan/wingspan && ./gradlew assembleDebug testDebugUnitTest`
   - **Done when:** the build succeeds and `AppendixTextTest` passes. **(manual, on device)**: the two-configuration PDF from WS-11.7 lists both configurations' limiters and wind lines and tags each position with its configuration.
 
-- [x] **WS-11.9** Update the README for the reworked report mode (Commit: e668807)
+- [x] **WS-11.9** Update the README for the reworked report mode (Commit: bcac733)
   - **Repos:** wingspan
   - **Read:** README.md, roadmap.md
   - **Edit:** README.md
@@ -1318,7 +1318,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
   - **Verify:** `cd /home/nathan/wingspan && ! grep -qi 'two-page' README.md && grep -c '^## ' README.md`
   - **Done when:** no "two-page" wording remains and the section count is unchanged.
 
-- [ ] **WS-11.10** On-device re-acceptance of checks 5, 8 and 9 (performed by the user, not the implementer)
+- [x] **WS-11.10** On-device re-acceptance of checks 5, 8 and 9 (performed by the user, not the implementer) (Verified by the user on 2026-12-04: checks 5, 8 and 9 pass)
   - **Repos:** none
   - **Read:** README.md
   - **Edit:** none
@@ -1333,7 +1333,7 @@ Findings that drive this phase, recorded so implementers do not re-diagnose them
 
 Goal: address three notes the user recorded while testing the Phase 11 build.
 
-- [x] **WS-12.0** Remove the timestamp and page count under the appendix heading, keeping the header copy (Commit: e1cf17c — already done before this phase)
+- [x] **WS-12.0** Remove the timestamp and page count under the appendix heading, keeping the header copy (Commit: 9481ff9 — already done before this phase)
 - [x] **WS-12.1** Make the appendix describe methodology only (Commit: see git log)
   - **Edit:** `ui/report/AppendixText.kt`, `ui/report/PdfAppendixComposer.kt`, `AppendixTextTest.kt`, README.md
   - **Instructions:** The appendix must not print values the user sets in Settings (energy threshold, wind speed, wind buffer, binding limiter per configuration). Replace `effectiveRange()`, `effectiveRangeLimiterLine()`, `windApplies()` and `wind()` with the static `EFFECTIVE_RANGE` and `WIND_BUFFER` paragraphs, which say the inputs are user-chosen and recorded in the firing record. Always draw the wind-buffer section. Keep the firing-position lines (GPS vs manual, accuracy, declination, configuration tag).
@@ -1343,7 +1343,7 @@ Goal: address three notes the user recorded while testing the Phase 11 build.
   - **Finding:** "Show on map" writes `snapshotId` into the map entry's `savedStateHandle` and nothing cleared it, so `LaunchedEffect(snapshotId)` re-ran `viewSnapshot` every time `MapScreen` re-entered composition (returning from Settings, Offline maps, Snapshots), reopening a snapshot the user had closed.
   - **Instructions:** Add an `onSnapshotShown` callback to `MapScreen`, called right after `viewSnapshot`, which resets the handle's `snapshotId` to `-1L`. The viewing state itself lives in `MapViewModel`, which survives the navigation.
   - **Verify:** `./gradlew assembleDebug`, then on device: show a snapshot on the map, close it with X, open Settings and Offline maps and return each time; the snapshot must stay closed. An unclosed snapshot must still be shown after returning.
-- [ ] **WS-12.3** On-device check of WS-12.1 and WS-12.2 (performed by the user), together with WS-11.10.
+- [x] **WS-12.3** On-device check of WS-12.1 and WS-12.2 (performed by the user), together with WS-11.10. (Verified by the user on 2026-12-04)
 
 ## Notes For Future Implementers
 
