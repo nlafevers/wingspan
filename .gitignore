@@ -10,48 +10,14 @@
 .vscode/
 .idea/
 
-# AI files
+# AI agent files
 AGENTS.md
-GEMINI.md
 CLAUDE.md
+GEMINI.md
 .agents/
 .claude/
-LLAMA.md
-MISTRAL.md
-MOSS.md
-PREDICTION.md
-QWEN.md
-ROUGE.md
-SANTACODER.md
-T5.md
-UL2.md
-.antigravitycli/
 
-
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-
-# Test binary, built with `go test -c`
-*.test
-
-# Code coverage profiles and other test artifacts
-*.out
-coverage.*
-*.coverprofile
-profile.cov
-
-# Dependency directories (remove the comment below to include it)
-vendor/
-
-# Go workspace file
-go.work
-go.work.sum
-
-# env file
+# Environment files
 .env
 
 # Android / Gradle
@@ -62,3 +28,8 @@ local.properties
 *.aab
 captures/
 .kotlin/
+
+# Signing keys (the release key never belongs in the repo)
+*.jks
+*.keystore
+release-key/
