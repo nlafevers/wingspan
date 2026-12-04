@@ -28,6 +28,7 @@ Additions agreed during planning: a manual position override for planning/testin
 - Every step ends with one commit made with the `conventional-committer` skill (`.agents/skills/conventional-committer/SKILL.md`). Suggested scopes: `build`, `ballistics`, `geo`, `data`, `map`, `editor`, `settings`, `offline`, `snapshots`, `report`.
 - Never commit `local.properties`, `build/`, `.gradle/`, `*.apk`, `.env`, or anything under `$HOME`. Step WS-0.2 adds these to `.gitignore`.
 - Files under `.agents/`, `.claude/`, and `CLAUDE.md` are git-ignored on purpose; do not add them.
+- In non-local environments (e.g. a cloud session working from a fresh clone), the git-ignored `.agents/` directory is absent. The skills referenced in this roadmap (such as `conventional-committer`) are kept in the private repo `github.com/nlafevers/agents`, under `.agents/skills/` (e.g. `.agents/skills/conventional-committer/SKILL.md`). Fetch them from there rather than assuming they are missing.
 - Do not push unless the user asks.
 
 ## How To Use This Roadmap
